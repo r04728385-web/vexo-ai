@@ -125,10 +125,8 @@ def ask():
             input=message
         )
         return jsonify({"answer": response.output_text})
-    except Exception:
-        return jsonify({
-            "answer": "Sorry, something went wrong."
-        }), 500
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=10000)
+    except Exception as e:
+    app.logger.exception("VEXO API ERROR")
+    return jsonify({
+        "answer": str(e)
+    }), 500
